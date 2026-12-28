@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-v0",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4322",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "site/v0-static"
+      ],
+      "port": 4322
+    },
+    {
+      "name": "card-glow-proto",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4321",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "site/proto/card-glow"
+      ],
+      "port": 4321
+    }
+  ]
+}

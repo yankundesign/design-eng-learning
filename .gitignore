@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local only: production and planning files stay on Yankun's Mac, never in the public site repo
+social/
+studio/
+program/
+
+# installed skills (paid AI for UI skills must never be committed; reinstall with scripts/setup-skills.sh)
+.claude/skills/
+
+# dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+
+# OS
+.DS_Store
+
+# throwaway prototypes (copies of the site with tweak panels)
+site/proto/
