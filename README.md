@@ -1,6 +1,6 @@
 # Pixel & Prop
 
-**Make AI-built products feel genuinely well-designed.**
+**Make AI-built products feel genuinely well-designed.** Live at [pixelandprop.dev](https://pixelandprop.dev).
 
 AI gets a product working quickly. The details are where it feels off: a menu that swells from its own middle instead of growing out of the button, a panel that hesitates before it opens. Pixel & Prop takes one detail at a time and gives you a live demo, a with-and-without comparison, the code, and the exact words to give your coding agent.
 

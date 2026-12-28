@@ -20,7 +20,8 @@ Build from `SPEC.md` once ADR 0002 (stack) is confirmed. Keep v0 until v1 matche
 5. Run `node scripts/build-fonts.mjs` from the repo root. The Chinese font holds only the characters the page uses, so new copy needs a new file.
 
 ## Hosting
-Vercel, connected to this repo, serving https://pixelandprop.dev (setup in progress).
+Live at https://pixelandprop.dev on Vercel. Every push to `main` publishes the site.
 - Root directory `site/v0-static`, framework preset Other, no build command.
 - Share terms as `/terms/cubic-bezier`, not `#cubic-bezier`. `vercel.json` sends them to the right place in v0, and v1 will use the same addresses.
+- `pixelandprop.dev` is the main address; `www.pixelandprop.dev` redirects to it.
 - The domain is written into the canonical and `og:` tags in `index.html`. Change it there if it ever moves.

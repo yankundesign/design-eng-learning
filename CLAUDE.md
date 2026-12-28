@@ -94,4 +94,4 @@ Read `site/SPEC.md`. Until the stack decision (ADR 0002) is accepted, `site/v0-s
 
 ## Current status
 
-Site: `site/v0-static/index.html`, terms 1–4: card grid, living-logo header, EN / 中文 switch. `site/SPEC.md` is the v1 brief for coding agents. Open decisions: site stack and hosting (ADR 0002, local), domain, social handles.
+Site: live at https://pixelandprop.dev from `site/v0-static/index.html` (Vercel publishes every push to `main`), terms 1–4: card grid, living-logo header, EN / 中文 switch. `site/SPEC.md` is the v1 brief for coding agents. Open decisions: v1 site stack (ADR 0002, local), social handles.

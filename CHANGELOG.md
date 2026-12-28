@@ -2,6 +2,9 @@
 
 Site and program changes worth remembering. Newest first.
 
+## 2026-12-28
+- The site is live at https://pixelandprop.dev, on Vercel. Pushes to `main` publish it, and `www` redirects to the main address.
+
 ## 2026-12-27
 - New positioning: make AI-built products feel genuinely well-designed. The site tagline (English and Chinese), search and link preview descriptions, share image and `README.md` now say so. Before, they described a designer's glossary with one term a day.
   - Chinese font files rebuilt for the new tagline.
