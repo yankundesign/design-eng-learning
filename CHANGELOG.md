@@ -2,6 +2,10 @@
 
 Site and program changes worth remembering. Newest first.
 
+## 2026-12-29
+- `README.md` rebuilt around pictures. It opens on two menus with different `transform-origin` values, then tells the story from what looks off to the prompt that fixes it.
+  - The moving pictures are SVGs with CSS inside, drawn by `scripts/build-readme-art.mjs` into `assets/readme/`, in light and dark, with still versions for reduced motion. Run the script again when a demo changes or a term is added.
+
 ## 2026-12-28
 - The site is live at https://pixelandprop.dev, on Vercel. Pushes to `main` publish it, and `www` redirects to the main address.
 
