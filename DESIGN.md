@@ -157,6 +157,7 @@ Reference implementation: `site/v0-static/index.html`. CSS variables there: `--b
 - `subject` (Klein Blue `#002FA7`) marks the subject of the term: the element that moves in a motion term, the property being changed in a visual or UI term. It is also the logo ampersand. Never use it for decoration or ordinary text. One exception, decided 2026-12-21: the soft glow that circles a home card on hover is blue.
 - `background` is the light grey page; `surface` is the white card; `surface-inset` is the field inside a card that holds a demo.
 - `on-surface-muted` is `#6E6E73`, not lighter: it has to hold 4.5:1 for small text on the grey ground as well as on white cards.
+- Neutral shapes in a demo (the card around the blue one, an empty bar) are `line` mixed with 14% ink, `--shape` in the CSS.
 - `faint` is for very quiet type: the big term number on a term page and the P&P watermark in tile media.
 - Dark mode keeps the same idea at night; the subject blue lifts to `#4D74FF` for contrast.
 

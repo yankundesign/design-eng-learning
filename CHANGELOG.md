@@ -3,6 +3,10 @@
 Site and program changes worth remembering. Newest first.
 
 ## 2026-12-29
+- Term 005, `border-radius`, added to the site: home tile, term page, logo motion and Chinese. The angle is corners that share a center: inner radius = outer radius − padding. It's the first term about looks instead of motion.
+  - The playground has two sliders and a three-way switch, and measures the gap at the corner as you go.
+  - The teaser is now 006, `:active` (first in the curriculum's Next list). It used to say type scale.
+  - Chinese font files rebuilt for the new copy.
 - `README.md` rebuilt around pictures. It opens on two menus with different `transform-origin` values, then tells the story from what looks off to the prompt that fixes it.
   - The moving pictures are SVGs with CSS inside, drawn by `scripts/build-readme-art.mjs` into `assets/readme/`, in light and dark, with still versions for reduced motion. Run the script again when a demo changes or a term is added.
 
