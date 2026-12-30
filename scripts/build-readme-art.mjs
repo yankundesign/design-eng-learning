@@ -22,8 +22,8 @@ const EO = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const EIO = 'cubic-bezier(0.77, 0, 0.175, 1)';
 const DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';
 const THEMES = {
-  light: { bg: '#F4F4F4', card: '#FFFFFF', inner: '#F6F6F6', ink: '#0B0B0B', grey: '#6E6E73', faint: '#E6E6E6', line: '#E6E6E6', blue: '#002FA7', block: '#D7D7D7', off: '#B5B5B7' },
-  dark: { bg: '#0B0B0B', card: '#151515', inner: '#1C1C1C', ink: '#F0F0EE', grey: '#9A9A9E', faint: '#262626', line: '#262626', blue: '#4D74FF', block: '#303030', off: '#515153' },
+  light: { bg: '#F4F4F4', card: '#FFFFFF', inner: '#F6F6F6', ink: '#0B0B0B', grey: '#6E6E73', faint: '#E6E6E6', line: '#E6E6E6', blue: '#002FA7', block: '#D7D7D7', shape: '#C3C3C3', off: '#B5B5B7' },
+  dark: { bg: '#0B0B0B', card: '#151515', inner: '#1C1C1C', ink: '#F0F0EE', grey: '#9A9A9E', faint: '#262626', line: '#262626', blue: '#4D74FF', block: '#303030', shape: '#3E3E3E', off: '#515153' },
 };
 
 // ---------- text as outlines ----------
@@ -86,7 +86,7 @@ ${body}
 
 // ---------- the living logo ----------
 function logo(c) {
-  const W = 640, H = 236, S = 160, base = 150, step = 2600, T = step * 4;
+  const W = 640, H = 236, S = 160, base = 150, step = 2600;
   const word = { size: S * .7, weight: 700, track: -.05 };
   const pixel = line('Pixel', word), prop = line('Prop', word), amp = line('&', { size: S, weight: 700 });
   const total = pixel.width + S * .06 + amp.width + S * .04 + prop.width;
@@ -98,7 +98,9 @@ function logo(c) {
     ['transform', '50% 50%', 'scale(1.3)', EO, .25, .55, .8],
     ['transform-origin', '12% 18%', 'scale(.6) rotate(-14deg)', EIO, .35, .5, .85],
     ['duration', '50% 50%', 'scale(.84) rotate(-20deg)', DRAWER, 500 / step, .55, .55 + 350 / step],
+    ['border-radius', '50% 50%', 'scale(.68)', EIO, .35, .5, .85],
   ];
+  const T = step * terms.length;
   const frames = [], css = [];
   let labels = '';
   terms.forEach(([name, origin, to, ease, on, off, back], i) => {
@@ -114,7 +116,7 @@ function logo(c) {
   });
   css.push(keyframes('amp', frames), `.amp{animation:amp ${T}ms infinite}`);
   // The pin shows only while the logo is on transform-origin.
-  const a = 2 / 4, z = 3 / 4, f = 100 / T;
+  const a = 2 / terms.length, z = 3 / terms.length, f = 100 / T;
   css.push(keyframes('pin', [[0, 'opacity:0'], [a - f, 'opacity:0'], [a + f, 'opacity:1'], [z - f, 'opacity:1'], [z + f, 'opacity:0'], [1, 'opacity:0']]), `.pin{opacity:0;animation:pin ${T}ms linear infinite}`);
   return svg(W, H, 'Pixel &amp; Prop', {
     css: css.join('\n'),
@@ -254,8 +256,34 @@ ${text('90%', tick, y2 + h + 5.6 * q, c.ink, { ...mono, anchor: 'middle' })}`,
   });
 }
 
+function borderRadius(c) {
+  // The corner of a 24px card with 8px padding, drawn at u per px. The copied radius sits underneath and the
+  // subtracted one fades in over it. The line across the gap runs under the blue, so each shape trims it to its own gap.
+  const u = 1.4 * q, x = 14 * q, y = 10 * q, right = TW - x, bottom = y + 52 * q, T = 2800;
+  const corner = (inset, r) => `M${n(x + inset * u)} ${n(bottom)}V${n(y + (inset + r) * u)}a${n(r * u)} ${n(r * u)} 0 0 1 ${n(r * u)} ${n(-r * u)}H${n(right)}V${n(bottom)}Z`;
+  const fade = (a, b) => [[0, a], [1200 / T, a], [1400 / T, b], [2600 / T, b], [1, a]].map(([p, v]) => [p, `opacity:${v};animation-timing-function:ease`]);
+  const big = { size: 6.6 * q, weight: 700, track: -.04 }, reach = 24 * u * Math.SQRT1_2;
+  const read = (at, label, copied, subtracted) => `${text(label, x + at * q, bottom - 13.6 * q, '#fff', { size: 16.5 })}
+<g class="c">${text(copied, x + at * q, bottom - 6.4 * q, '#fff', big)}</g><g class="s">${text(subtracted, x + at * q, bottom - 6.4 * q, '#fff', big)}</g>`;
+  return tile(c, 'border-radius: a copied radius swells the gap at the corner, a subtracted one keeps it even', {
+    css: `${keyframes('in', fade(0, 1))}
+${keyframes('out', fade(1, 0))}
+.s{animation:in ${T}ms infinite}
+.c{opacity:0;animation:out ${T}ms infinite}`,
+    still: '',
+    body: `<clipPath id="card"><path d="${corner(0, 24)}"/></clipPath>
+<path d="${corner(0, 24)}" fill="${c.shape}"/>
+<path d="M${n(x)} ${n(y)}l${n(reach)} ${n(reach)}" stroke="${c.ink}" stroke-width="${n(.6 * q)}" clip-path="url(#card)"/>
+<path d="${corner(8, 24)}" fill="${c.blue}"/>
+<path class="s" d="${corner(8, 16)}" fill="${c.blue}"/>
+${read(17, 'Inner radius', '24px', '16px')}
+${read(42, 'Corner gap', '11.3px', '8px')}
+${text('Zoomed in', x, 68.2 * q, c.grey, mono)}`,
+  });
+}
+
 // ---------- write ----------
-const ART = { logo, menus, 'cubic-bezier': cubicBezier, transform, 'transform-origin': transformOrigin, duration };
+const ART = { logo, menus, 'cubic-bezier': cubicBezier, transform, 'transform-origin': transformOrigin, duration, 'border-radius': borderRadius };
 await mkdir(outDir, { recursive: true });
 for (const [name, draw] of Object.entries(ART)) {
   for (const [theme, colors] of Object.entries(THEMES)) {

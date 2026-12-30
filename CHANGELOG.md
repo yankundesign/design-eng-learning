@@ -9,6 +9,7 @@ Site and program changes worth remembering. Newest first.
   - Chinese font files rebuilt for the new copy.
 - `README.md` rebuilt around pictures. It opens on two menus with different `transform-origin` values, then tells the story from what looks off to the prompt that fixes it.
   - The moving pictures are SVGs with CSS inside, drawn by `scripts/build-readme-art.mjs` into `assets/readme/`, in light and dark, with still versions for reduced motion. Run the script again when a demo changes or a term is added.
+  - Border-radius has a tile there too, and the logo at the top now acts out all five terms.
 
 ## 2026-12-28
 - The site is live at https://pixelandprop.dev, on Vercel. Pushes to `main` publish it, and `www` redirects to the main address.

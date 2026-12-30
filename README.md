@@ -5,13 +5,13 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/readme/logo-dark-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/logo-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/logo-dark.svg">
-  <img src="assets/readme/logo-light.svg" width="520" alt="Pixel & Prop. The blue ampersand acts out each term in turn: it rises, grows, pivots around a pin, then shrinks and settles.">
+  <img src="assets/readme/logo-light.svg" width="520" alt="Pixel & Prop. The blue ampersand acts out each term in turn: it rises, grows, pivots around a pin, turns as it shrinks, then shrinks around its own center.">
 </picture>
 </a>
 
 **Make AI-built products feel genuinely well-designed.**
 
-[See it live](https://pixelandprop.dev) · [The terms](#four-details-so-far) · [Design system](DESIGN.md) · [Run it](#run-it)
+[See it live](https://pixelandprop.dev) · [The terms](#five-details-so-far) · [Design system](DESIGN.md) · [Run it](#run-it)
 
 </div>
 
@@ -55,7 +55,7 @@ Pixel & Prop does this one detail at a time. You see what's off, learn what it's
 
 It's for designers learning to build with AI, people making products with tools like Cursor and Claude Code, indie developers, and vibe coders who want more polished work. You don't need to know CSS to start.
 
-## Four details so far
+## Five details so far
 
 Each one starts with something you've probably said about your own product.
 
@@ -112,9 +112,27 @@ Each one starts with something you've probably said about your own product.
       <a href="https://pixelandprop.dev/terms/duration"><code>duration</code></a> is clock time, and people feel arrival time. The 500ms bar passes 90% just ahead of the 300ms one. Shown at quarter speed.
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://pixelandprop.dev/terms/border-radius">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/readme/border-radius-dark-still.svg">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/border-radius-light-still.svg">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/readme/border-radius-dark.svg">
+          <img src="assets/readme/border-radius-light.svg" width="100%" alt="A close-up of a grey card's corner with a blue shape inside it. At a 24px inner radius the gap swells to 11.3px at the corner. At 16px it stays an even 8px.">
+        </picture>
+      </a><br>
+      <b>"The card looks a bit cheap."</b><br>
+      <a href="https://pixelandprop.dev/terms/border-radius"><code>border-radius</code></a> is how round a corner is. Give a card and the image inside it the same number and the gap swells at the corner. Subtract the padding and it stays even.
+    </td>
+    <td width="50%" align="center">
+      <b>Next: <code>:active</code></b><br>
+      A button that shrinks a little under your finger, so every press gets an answer.
+    </td>
+  </tr>
 </table>
 
-None of these are recordings. Each picture is an SVG running the lesson's real curves in plain CSS. [Open one](assets/readme/transform-light.svg), switch to the code view, and you can read how it moves.
+None of these are recordings. Each picture is an SVG running the lesson's real numbers in plain CSS. [Open one](assets/readme/transform-light.svg), switch to the code view, and you can read how it moves.
 
 The logo is a demo too. Its blue "&" acts out a term, and on the site you pick which one.
 
