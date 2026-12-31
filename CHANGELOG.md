@@ -2,6 +2,13 @@
 
 Site and program changes worth remembering. Newest first.
 
+## 2026-12-31
+- Term 006, `tabular-nums`, added to the site: home tile, term page, logo motion and Chinese. The angle is numbers that hold still: when digits have different widths, a countdown pushes the words beside it on every tick.
+  - The playground has a slider for the time left and a Default / Tabular switch. It draws a box around each digit and reads out how far the words have moved.
+  - Play counts the same line down twice, with default digits and with tabular ones. Under it, three prices show the same problem in a column.
+  - The teaser is now 007, `:active`.
+  - Chinese font files rebuilt for the new copy.
+
 ## 2026-12-29
 - Term 005, `border-radius`, added to the site: home tile, term page, logo motion and Chinese. The angle is corners that share a center: inner radius = outer radius − padding. It's the first term about looks instead of motion.
   - The playground has two sliders and a three-way switch, and measures the gap at the corner as you go.

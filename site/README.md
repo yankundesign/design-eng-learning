@@ -7,7 +7,7 @@ The public glossary. One page per term, built from `content/terms/`.
 - Bar with the blue "&" as home, Slow motion and an EN / 中文 switch (English by default).
 - Living-logo header: the "&" demonstrates a term, picked from the "Applied to the logo" dropdown.
 - A grid of cards, each a live demo of a term with a one-sentence summary, plus a teaser for the next term.
-- Term pages (`#cubic-bezier`, `#transform`, `#transform-origin`, `#duration`, `#border-radius`) built from cards: playground, with and without, rules, code, agent prompt.
+- Term pages (`#cubic-bezier`, `#transform`, `#transform-origin`, `#duration`, `#border-radius`, `#tabular-nums`) built from cards: playground, with and without, rules, code, agent prompt.
 
 ## Next: v1
 Build from `SPEC.md` once ADR 0002 (stack) is confirmed. Keep v0 until v1 matches it term for term, in both languages.
