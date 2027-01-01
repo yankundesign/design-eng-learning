@@ -3,6 +3,12 @@
 Site and program changes worth remembering. Newest first.
 
 ## 2026-12-31
+- Term 007, `box-shadow`, added to the site: home tile, term page, logo motion and Chinese. The angle is three faint layers instead of one dark one: a ring for the edge, a contact layer where it touches the page, and a soft layer for height.
+  - The playground has a height slider and a switch for each layer. It reads out how much darker the page gets above and below the menu, and can draw the layers in blue.
+  - With and without shows the same chat menu twice, with close-ups of its top and bottom edges. The demo stages stay white in dark mode, because black shadows need a light page.
+  - The logo's "&" now casts a shadow while this term is picked.
+  - The teaser is now 008, `text-wrap`.
+  - Chinese font files rebuilt for the new copy.
 - Term 006, `tabular-nums`, added to the site: home tile, term page, logo motion and Chinese. The angle is numbers that hold still: when digits have different widths, a countdown pushes the words beside it on every tick.
   - The playground has a slider for the time left and a Default / Tabular switch. It draws a box around each digit and reads out how far the words have moved.
   - Play counts the same line down twice, with default digits and with tabular ones. Under it, three prices show the same problem in a column.

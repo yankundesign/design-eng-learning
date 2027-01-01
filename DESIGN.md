@@ -215,6 +215,16 @@ Designer-first: analogy (Figma, After Effects, physical objects), then the real 
   - Hover (and keyboard focus): no border or shadow change. A blurred blue arc behind the card starts at the top-left corner, runs one clockwise lap in 1200ms, then keeps circling at 5s per lap. Subject blue at 40% opacity, 6px blur, no spread past the card edge, arc half the outline long with a bright leading edge, plus a full ring at 10% under it. Fades in and out over 200ms; coming back mid fade keeps the current angle. Reduced motion: the arc rests at the corner and only fades. Not on touch, not on the teaser tile.
 - **Agent prompt:** a dark card with Copy.
 
+## Covers
+
+Every cover is made as three options, one per style: **side by side** (two devices, the same action, the left one goes wrong and the right one works), **full bleed** (one component filling the canvas and running off the bottom) and **tilted** (one device in perspective with its layers lifted apart).
+
+- Ground is `background`. The subject is solid `subject` blue with white content on it. Everything else is ink, white and grey.
+- Show real product UI with invented content, never grey placeholder bars. A simple drawn product picture, like a cup seen from above, stands in for a photo.
+- Earlier positions of a moving part are the same shape in `subject` at 10–28%. White at 13% makes wells inside a blue surface. The page behind an overlay is dimmed with ink at 32%, less as the overlay leaves.
+- Device frames are ink, 10px thick, with corners of 62px outside and 52px inside. The finger is a white disc with a soft shadow, the one shadow on a cover; a tap adds two thin white rings. Arrows are ink.
+- Headline: Noto Sans SC 900, 124px on a 1080×1440 canvas, two lines.
+
 ## Do's and Don'ts
 
 - Do let the demos be the pictures. Don't add illustrations, gradients, glass or emoji.

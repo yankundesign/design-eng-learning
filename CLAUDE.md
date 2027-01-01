@@ -26,7 +26,8 @@ In the GitHub repo (public)
   scripts/, .github/               skill setup, issue and PR templates
 
 Local only (git-ignored, on Yankun's Mac)
-  studio/explainers/NNN-slug/      video explainer pages, rendered frame by frame
+  studio/explainers/NNN-slug/      video explainer pages, rendered frame by frame, and cover.html
+  studio/covers/                   the three cover styles: guide, template, render script, examples
   social/posts/NNN-slug/           post.md (status, schedule, links) + x.md + rednote.md + assets/
   social/positioning.md            audience, promise and point of view; read before writing any copy
   social/accounts.md, voice.md     handles, platform specs, credential policy, how posts sound
@@ -47,6 +48,7 @@ If you're working from a fresh GitHub clone, the local-only folders won't exist:
 8. **Nothing is posted without approval.** A social agent may publish a post only when its `post.md` has `approved: true` and `status: ready` or `scheduled`.
 9. **Record decisions.** Anything that would be expensive to reverse (stack, domain, repo visibility, visual identity) gets an ADR in `program/decisions/` (local only).
 10. **The GitHub repo is public and holds the site only.** Never commit `social/`, `studio/` or `program/`, drafts, personal notes or anything from `.claude/skills/`. Run `git status` before every commit.
+11. **Every cover comes as three options.** Whenever you make or redo a cover, make one in each style: side by side, full bleed, tilted. Show Yankun all three with the feed-size check, recommend one, and wait for the pick. Never deliver a single cover. Read `studio/covers/README.md` first.
 
 ## Which Emil skill to load
 
@@ -70,7 +72,7 @@ If you're working from a fresh GitHub clone, the local-only folders won't exist:
 ### Add a term (Definition of Done)
 1. Copy `content/terms/_template/` to `content/terms/NNN-slug/` and fill every section. Check facts against Emil's skills and MDN.
 2. Add it to the site from its `## Demo spec`: home tile, term page, logo motion, dropdown option, Chinese copy (`site/README.md` lists the steps).
-3. Copy the closest explainer in `studio/explainers/`, adapt it, render stills, get Yankun's look approval, then render (`studio/README.md`).
+3. Copy the closest explainer in `studio/explainers/`, adapt it, render stills, get Yankun's look approval, then render (`studio/README.md`). Make the three cover options from `studio/covers/template.html` and get a pick.
 4. Copy `social/templates/post/` to `social/posts/NNN-slug/`, write `x.md` and `rednote.md` from the term, following `social/positioning.md` and `social/voice.md`, drop renders in `assets/`, set `status: ready`.
 5. Update `program/curriculum.md` (status) and `social/calendar.md` (date).
 
@@ -79,6 +81,9 @@ Read `site/SPEC.md`. Until the stack decision (ADR 0002) is accepted, `site/v0-s
 
 ### Render a video
 `studio/README.md`. Always stills first, full render after approval. Output goes to `studio/out/`, then into the post's `assets/`.
+
+### Make a cover
+`studio/covers/README.md`. Copy the template to `studio/explainers/NNN-slug/cover.html`, run `studio/covers/render.sh NNN-slug`, show all three options, then copy the pick to the post's `assets/rednote-cover.png`.
 
 ### Post (social agents)
 `social/README.md`. Paste copy exactly as written in the fenced blocks. Record the post URL and time in `post.md`, then set `status: posted`.
